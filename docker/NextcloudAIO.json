@@ -1,0 +1,155 @@
+{
+  "name": "Nextcloud All-in-One",
+  "repo": "nextcloud/all-in-one:latest",
+  "registry": "https://hub.docker.com/r/nextcloud/all-in-one",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--dns=1.1.1.1 --dns=9.9.9.9",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "https://[IP]:[PORT:8080]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/nextcloud.png",
+  "category": "Hosting",
+  "project": "https://github.com/nextcloud/all-in-one",
+  "support": "https://github.com/nextcloud/all-in-one/discussions",
+  "readme_url": null,
+  "description": "Nextcloud All-in-One master container. It deploys and manages the complete Nextcloud stack (web server, database, Redis, ClamAV, full text search) by itself - this is the only container that has to be deployed.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "AIO Config",
+      "host": "/mnt/cache/appdata/nextcloud-aio/",
+      "container": "/mnt/docker-aio-config",
+      "description": "AIO master configuration",
+      "required": true
+    },
+    {
+      "name": "Docker Socket",
+      "host": "/var/run/docker.sock",
+      "container": "/var/run/docker.sock",
+      "description": "Docker socket, required to manage the AIO containers",
+      "required": true
+    },
+    {
+      "name": "Backup",
+      "host": "/mnt/user/nextcloud-backup/",
+      "container": "/mnt/backup",
+      "description": "AIO backup target",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8080/tcp",
+      "host": "8080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 11000/tcp",
+      "host": "11000",
+      "container": "11000",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "NEXTCLOUD_DATADIR",
+      "key": "NEXTCLOUD_DATADIR",
+      "value": "/mnt/data/nextcloud/user",
+      "description": "Host path that becomes /mnt/ncdata inside the Nextcloud container.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/mnt/data/nextcloud/user"
+    },
+    {
+      "name": "APACHE_PORT",
+      "key": "APACHE_PORT",
+      "value": "11000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "11000"
+    },
+    {
+      "name": "NEXTCLOUD_MOUNT",
+      "key": "NEXTCLOUD_MOUNT",
+      "value": "/mnt/",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/mnt/"
+    },
+    {
+      "name": "NEXTCLOUD_UPLOAD_LIMIT",
+      "key": "NEXTCLOUD_UPLOAD_LIMIT",
+      "value": "10G",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1G"
+    },
+    {
+      "name": "NEXTCLOUD_MAX_TIME",
+      "key": "NEXTCLOUD_MAX_TIME",
+      "value": "3600",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3600"
+    },
+    {
+      "name": "NEXTCLOUD_MEMORY_LIMIT",
+      "key": "NEXTCLOUD_MEMORY_LIMIT",
+      "value": "1024M",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "512M"
+    },
+    {
+      "name": "NEXTCLOUD_ADDITIONAL_APKS",
+      "key": "NEXTCLOUD_ADDITIONAL_APKS",
+      "value": "ffmpeg ocrmypdf smbclient imagemagick",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "ffmpeg ocrmypdf smbclient imagemagick"
+    },
+    {
+      "name": "SKIP_DOMAIN_VALIDATION",
+      "key": "SKIP_DOMAIN_VALIDATION",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    }
+  ],
+  "devices": [
+    {
+      "name": "DRI",
+      "host": "/dev/dri",
+      "container": "/dev/dri",
+      "description": ""
+    }
+  ],
+  "labels": []
+}

@@ -1,0 +1,135 @@
+{
+  "name": "Ollama",
+  "repo": "ollama/ollama",
+  "registry": "https://hub.docker.com/r/ollama/ollama",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped --gpus=all",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:11434]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/ollama.png",
+  "category": "AI",
+  "project": "https://github.com/ollama/ollama",
+  "support": "https://github.com/ollama/ollama/issues",
+  "readme_url": null,
+  "description": "Ollama runs large language models locally and exposes an OpenAI-compatible API on port 11434. Models are stored in the data path and can be pulled with `docker exec -it ollama ollama pull <model>`.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Models",
+      "host": "/mnt/cache/appdata/ollama/",
+      "container": "/root/.ollama",
+      "description": "Downloaded models",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 11434/tcp",
+      "host": "11434",
+      "container": "11434",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "OLLAMA_HOST",
+      "key": "OLLAMA_HOST",
+      "value": "0.0.0.0:11434",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.0.0.0:11434"
+    },
+    {
+      "name": "OLLAMA_ORIGINS",
+      "key": "OLLAMA_ORIGINS",
+      "value": "*",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "*"
+    },
+    {
+      "name": "OLLAMA_KEEP_ALIVE",
+      "key": "OLLAMA_KEEP_ALIVE",
+      "value": "-1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "5m"
+    },
+    {
+      "name": "OLLAMA_CONTEXT_LENGTH",
+      "key": "OLLAMA_CONTEXT_LENGTH",
+      "value": "4096",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "4096"
+    },
+    {
+      "name": "OLLAMA_NUM_PARALLEL",
+      "key": "OLLAMA_NUM_PARALLEL",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "OLLAMA_MODELS",
+      "key": "OLLAMA_MODELS",
+      "value": "/root/.ollama/models",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/root/.ollama/models"
+    },
+    {
+      "name": "OLLAMA_MAX_LOADED_MODELS",
+      "key": "OLLAMA_MAX_LOADED_MODELS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "OLLAMA_FLASH_ATTENTION",
+      "key": "OLLAMA_FLASH_ATTENTION",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "OLLAMA_VULKAN",
+      "key": "OLLAMA_VULKAN",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

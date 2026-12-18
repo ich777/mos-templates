@@ -1,0 +1,58 @@
+{
+  "name": "Mosquitto",
+  "repo": "eclipse-mosquitto:2",
+  "registry": "https://hub.docker.com/_/eclipse-mosquitto",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/mosquitto.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://mosquitto.org/",
+  "support": "https://github.com/eclipse-mosquitto/mosquitto/issues",
+  "readme_url": null,
+  "description": "Eclipse Mosquitto is a lightweight MQTT broker, commonly used by Zigbee2MQTT, ESPHome and Home Assistant.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Mosquitto Config",
+      "host": "/mnt/cache/appdata/mosquitto/config/",
+      "container": "/mosquitto/config",
+      "description": "mosquitto.conf and password file",
+      "required": true
+    },
+    {
+      "name": "Mosquitto Data",
+      "host": "/mnt/cache/appdata/mosquitto/data/",
+      "container": "/mosquitto/data",
+      "description": "Persistent message store",
+      "required": true
+    },
+    {
+      "name": "Mosquitto Log",
+      "host": "/mnt/cache/appdata/mosquitto/log/",
+      "container": "/mosquitto/log",
+      "description": "Log directory",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 1883/tcp",
+      "host": "1883",
+      "container": "1883",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Hass Configurator",
+  "repo": "causticlab/hass-configurator-docker:x86_64",
+  "registry": "https://hub.docker.com/r/causticlab/hass-configurator-docker",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3218]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/home-assistant.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://github.com/danielperna84/hass-configurator",
+  "support": "https://github.com/danielperna84/hass-configurator/issues",
+  "readme_url": null,
+  "description": "Hass Configurator is a small web application to edit the Home Assistant configuration files with a built-in editor and restart controls.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/cache/appdata/hassconfigurator/",
+      "container": "/config",
+      "description": "Configurator settings",
+      "required": true
+    },
+    {
+      "name": "Hass Config",
+      "host": "/mnt/cache/appdata/homeassistant/",
+      "container": "/hass-config",
+      "description": "Home Assistant configuration",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3218/tcp",
+      "host": "3218",
+      "container": "3218",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}

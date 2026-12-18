@@ -1,0 +1,126 @@
+{
+  "name": "Syncthing",
+  "repo": "lscr.io/linuxserver/syncthing",
+  "registry": "https://hub.docker.com/r/linuxserver/syncthing",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8384]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/syncthing.png",
+  "category": "Tools",
+  "project": "https://syncthing.net/",
+  "support": "https://github.com/linuxserver/docker-syncthing/issues",
+  "readme_url": null,
+  "description": "Syncthing is a continuous file synchronisation program that keeps folders identical between devices without a central server.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/cache/appdata/syncthing/",
+      "container": "/config",
+      "description": "Syncthing configuration and keys",
+      "required": true
+    },
+    {
+      "name": "Profile",
+      "host": "/mnt/user/syncthing/data1/",
+      "container": "/data1",
+      "description": "First sync folder",
+      "required": true
+    },
+    {
+      "name": "Obsidian",
+      "host": "/mnt/user/syncthing/data2/",
+      "container": "/data2",
+      "description": "Second sync folder",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8384/tcp",
+      "host": "8384",
+      "container": "8384",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 22000/tcp",
+      "host": "22000",
+      "container": "22000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 22000/udp",
+      "host": "22000",
+      "container": "22000",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 21027/udp",
+      "host": "21027",
+      "container": "21027",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": "1000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1000"
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": "1000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1000"
+    },
+    {
+      "name": "UMASK",
+      "key": "UMASK",
+      "value": "022",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "022"
+    },
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

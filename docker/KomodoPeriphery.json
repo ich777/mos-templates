@@ -1,0 +1,163 @@
+{
+  "name": "Komodo Periphery",
+  "repo": "ghcr.io/moghtech/komodo-periphery:2",
+  "registry": "https://ghcr.io/moghtech/komodo-periphery",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/komodo.png",
+  "category": "Dev",
+  "project": "https://github.com/moghtech/komodo",
+  "support": "https://github.com/moghtech/komodo/issues",
+  "readme_url": null,
+  "description": "Komodo Periphery is the agent that connects a host to a Komodo Core for deploying and monitoring docker containers and compose stacks.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/cache/appdata/komodoperiphery/config/",
+      "container": "/config",
+      "description": "Periphery configuration",
+      "required": true
+    },
+    {
+      "name": "Komodo Etc",
+      "host": "/mnt/cache/appdata/komodoperiphery/etc/",
+      "container": "/etc/komodo",
+      "description": "Komodo root directory",
+      "required": true
+    },
+    {
+      "name": "Docker Socket",
+      "host": "/var/run/docker.sock",
+      "container": "/var/run/docker.sock",
+      "description": "Docker socket",
+      "required": true
+    },
+    {
+      "name": "Host FS",
+      "host": "/mnt",
+      "container": "/mnt",
+      "description": "Host filesystem for stack deploys",
+      "required": true
+    },
+    {
+      "name": "Proc",
+      "host": "/proc",
+      "container": "/proc",
+      "description": "Host process information",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8120/tcp",
+      "host": "8120",
+      "container": "8120",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PERIPHERY_CORE_ADDRESS",
+      "key": "PERIPHERY_CORE_ADDRESS",
+      "value": null,
+      "description": "wss://core.example.com",
+      "required": true,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "PERIPHERY_CONNECT_AS",
+      "key": "PERIPHERY_CONNECT_AS",
+      "value": null,
+      "description": "Server name shown in Komodo Core.",
+      "required": true,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "PERIPHERY_ONBOARDING_KEY",
+      "key": "PERIPHERY_ONBOARDING_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "PERIPHERY_PASSKEYS",
+      "key": "PERIPHERY_PASSKEYS",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "PERIPHERY_INCLUDE_DISK_MOUNTS",
+      "key": "PERIPHERY_INCLUDE_DISK_MOUNTS",
+      "value": "/mnt",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/mnt"
+    },
+    {
+      "name": "PERIPHERY_ROOT_DIRECTORY",
+      "key": "PERIPHERY_ROOT_DIRECTORY",
+      "value": "/etc/komodo",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/komodo"
+    },
+    {
+      "name": "PERIPHERY_SSL_ENABLED",
+      "key": "PERIPHERY_SSL_ENABLED",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "PERIPHERY_LOGGING_PRETTY",
+      "key": "PERIPHERY_LOGGING_PRETTY",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "PERIPHERY_PRETTY_STARTUP_CONFIG",
+      "key": "PERIPHERY_PRETTY_STARTUP_CONFIG",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

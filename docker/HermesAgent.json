@@ -1,0 +1,290 @@
+{
+  "name": "Hermes Agent",
+  "repo": "nousresearch/hermes-agent:latest",
+  "registry": "https://ghcr.io/nousresearch/hermes-agent",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--shm-size=2g --user 0:0 --hostname=hermes-agent --restart=unless-stopped",
+  "post_parameters": "gateway run",
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:9119]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/hermes-agent.png",
+  "category": "AI",
+  "project": "https://github.com/NousResearch/hermes-agent",
+  "support": "https://github.com/NousResearch/hermes-agent/issues",
+  "readme_url": null,
+  "description": "Hermes Agent is a self-hosted AI agent with tool use, persistent memory and gateways for Discord, Telegram, Slack and A2A peers. Needs an LLM endpoint, either a hosted API key or a local Ollama instance.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/hermesagent/",
+      "container": "/opt/data",
+      "description": "Agent data, memory and skills",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 9119/tcp",
+      "host": "9119",
+      "container": "9119",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 18642/tcp",
+      "host": "18642",
+      "container": "18642",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 9900/tcp",
+      "host": "9900",
+      "container": "9900",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9901/tcp",
+      "host": "9901",
+      "container": "9901",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9902/tcp",
+      "host": "9902",
+      "container": "9902",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9903/tcp",
+      "host": "9903",
+      "container": "9903",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9904/tcp",
+      "host": "9904",
+      "container": "9904",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9905/tcp",
+      "host": "9905",
+      "container": "9905",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9906/tcp",
+      "host": "9906",
+      "container": "9906",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9907/tcp",
+      "host": "9907",
+      "container": "9907",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9908/tcp",
+      "host": "9908",
+      "container": "9908",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9909/tcp",
+      "host": "9909",
+      "container": "9909",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9910/tcp",
+      "host": "9910",
+      "container": "9910",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "name": "HERMES_HOME",
+      "key": "HERMES_HOME",
+      "value": "/opt/data",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/opt/data"
+    },
+    {
+      "name": "API_SERVER_ENABLED",
+      "key": "API_SERVER_ENABLED",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "API_SERVER_PORT",
+      "key": "API_SERVER_PORT",
+      "value": "8642",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8642"
+    },
+    {
+      "name": "API_SERVER_KEY",
+      "key": "API_SERVER_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "TELEGRAM_BOT_TOKEN",
+      "key": "TELEGRAM_BOT_TOKEN",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "DISCORD_BOT_TOKEN",
+      "key": "DISCORD_BOT_TOKEN",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "OLLAMA_BASE_URL",
+      "key": "OLLAMA_BASE_URL",
+      "value": "http://ollama:11434",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://ollama:11434"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "key": "OPENAI_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "key": "ANTHROPIC_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "SUDO_PASSWORD",
+      "key": "SUDO_PASSWORD",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "HERMES_UID",
+      "key": "HERMES_UID",
+      "value": "99",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "99"
+    },
+    {
+      "name": "HERMES_GID",
+      "key": "HERMES_GID",
+      "value": "100",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "100"
+    }
+  ],
+  "devices": [
+    {
+      "name": "TUN",
+      "host": "/dev/net/tun",
+      "container": "/dev/net/tun",
+      "description": ""
+    }
+  ],
+  "labels": []
+}

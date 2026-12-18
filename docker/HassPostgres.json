@@ -1,0 +1,75 @@
+{
+  "name": "Home Assistant Postgres",
+  "repo": "postgres:15-alpine",
+  "registry": "https://hub.docker.com/_/postgres",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/postgres.png",
+  "category": "Database",
+  "project": "https://www.postgresql.org/",
+  "support": "https://github.com/docker-library/postgres/issues",
+  "readme_url": null,
+  "description": "PostgreSQL for the Home Assistant recorder. Recommended over SQLite once the history grows, because it keeps the history queries fast.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/hasspostgres/",
+      "container": "/var/lib/postgresql/data",
+      "description": "PostgreSQL data directory",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 5432/tcp",
+      "host": "5432",
+      "container": "5432",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "POSTGRES_USER",
+      "key": "POSTGRES_USER",
+      "value": "homeassistant",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "homeassistant"
+    },
+    {
+      "name": "POSTGRES_DB",
+      "key": "POSTGRES_DB",
+      "value": "homeassistant",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "homeassistant"
+    },
+    {
+      "name": "POSTGRES_PASSWORD",
+      "key": "POSTGRES_PASSWORD",
+      "value": null,
+      "description": "",
+      "required": true,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": []
+}
