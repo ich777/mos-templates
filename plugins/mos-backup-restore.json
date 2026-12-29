@@ -1,0 +1,14 @@
+{
+  "name": "MOS Backup Restore",
+  "description": "Restore appdata and libvirt backups created by MOS Backup",
+  "category": [ "Backup", "System" ],
+  "repository": "https://github.com/ich777/mos-backup-restore",
+  "architecture": [ "all" ],
+  "driver": false,
+  "settings": false,
+  "icon": "https://raw.githubusercontent.com/ich777/mos-templates/master/images/mos-backup-restore.png",
+  "author": "ich777",
+  "homepage": "https://mos-official.net",
+  "support": "https://github.com/ich777/mos-backup-restore",
+  "donate": "https://paypal.me/chips777"
+}
